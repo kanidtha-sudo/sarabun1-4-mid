@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบทดสอบกลางภาค วิชาการโต้ตอบจดหมายในงานสำนักงาน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2FF; --card:#FFFFFF; --ink:#1E2340; --muted:#6B7094; --line:#DDE2F5;
+  --c1:#FF5E6C; --c2:#FFA41B; --c3:#10B5A5; --c4:#7C5CFC;
+  --accent:var(--c1); --accent-soft:#FFE6E8;
+  --ok:#22A06B; --warn:#E5484D;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Sarabun',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.6;min-height:100vh;
+  background-image:radial-gradient(circle at 8% 0%,#FFD9DE 0,transparent 32%),radial-gradient(circle at 95% 8%,#D9D2FF 0,transparent 30%),radial-gradient(circle at 70% 100%,#C9F3EC 0,transparent 35%);
+  background-attachment:fixed}
+h1,h2,h3,.pf{font-family:'Prompt','Sarabun',sans-serif}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+.wrap{max-width:1040px;margin:0 auto;padding:16px 16px 48px}
+.hide{display:none!important}
+
+/* header + stepper */
+.top{display:flex;align-items:center;gap:12px;margin:8px 0 14px}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--c1),var(--c4));display:grid;place-items:center;font-size:24px;box-shadow:0 6px 16px rgba(124,92,252,.3)}
+.top h1{font-size:1.25rem;margin:0;line-height:1.25}
+.top small{color:var(--muted);display:block;font-family:'Sarabun'}
+.who{margin-left:auto;text-align:right;font-size:.9rem;color:var(--muted)}
+.stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.step{background:var(--card);border-radius:16px;padding:10px 12px;border:2px solid transparent;display:flex;gap:10px;align-items:center;min-width:0;opacity:.75}
+.step .ic{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:700;color:#fff;font-family:'Prompt'}
+.step b{display:block;font-family:'Prompt';font-size:.95rem;line-height:1.2}
+.step span{font-size:.8rem;color:var(--muted)}
+.step.active{opacity:1;border-color:var(--sc);box-shadow:0 8px 20px -8px var(--sc)}
+.step.done{opacity:1}
+.step.locked .ic{background:#C5CAE6!important}
+@media(max-width:700px){.stepper{grid-template-columns:repeat(3,1fr);gap:6px}.step{flex-direction:column;text-align:center;padding:8px 4px;gap:4px}.step span{display:none}.step b{font-size:.8rem}}
+
+/* layout */
+.panel{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 10px 30px -14px rgba(60,60,140,.25)}
+.grid{display:grid;grid-template-columns:1fr 280px;gap:16px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.chap-head{border-radius:22px;padding:18px 22px;color:#fff;margin-bottom:16px;background:var(--accent);display:flex;gap:14px;align-items:center}
+.chap-head h2{margin:0;font-size:1.2rem;line-height:1.3}
+.chap-head .big{font-family:'Prompt';font-weight:700;font-size:2.4rem;line-height:1;opacity:.95}
+.chap-head p{margin:0;opacity:.9;font-size:.95rem}
+.qno{display:inline-block;background:var(--accent-soft);color:var(--accent);font-family:'Prompt';font-weight:600;padding:2px 14px;border-radius:99px;margin-bottom:8px;filter:saturate(1.2)}
+.qtext{font-size:1.2rem;font-weight:500;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;color:var(--ink);transition:.12s}
+.opt:hover{border-color:var(--accent);transform:translateY(-1px)}
+.opt .l{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:'Prompt';font-weight:600}
+.opt.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.sel .l{background:#fff}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.btn{border:0;border-radius:14px;padding:11px 22px;font-weight:600;font-family:'Prompt';background:#E9ECFB;color:var(--ink);transition:.12s}
+.btn:hover{filter:brightness(.96)}
+.btn.main{background:var(--accent);color:#fff;box-shadow:0 8px 18px -8px var(--accent)}
+.btn.go{background:var(--ok);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.big{padding:14px 30px;font-size:1.05rem}
+
+.side h3{margin:0 0 4px;font-size:1rem}
+.side p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.qgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.qb{aspect-ratio:1;border-radius:12px;border:2px solid var(--line);background:#fff;font-family:'Prompt';font-weight:600;color:var(--muted)}
+.qb.ans{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.qb.cur{border-color:var(--accent);background:var(--accent);color:#fff}
+.bar{height:10px;border-radius:9px;background:#E7EAFB;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:.25s}
+.count{font-size:.9rem;color:var(--muted);margin-bottom:14px}
+.side .btn{width:100%}
+
+/* screens */
+.center{max-width:560px;margin:5vh auto 0;text-align:center}
+.center .emoji{font-size:64px;line-height:1}
+.center h1{font-size:1.7rem;margin:10px 0 6px}
+.center p{color:var(--muted);margin:0 0 18px}
+form.f{text-align:left;display:grid;gap:12px}
+label{font-weight:600;font-size:.95rem}
+input{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font:inherit;margin-top:4px}
+input:focus{outline:3px solid #CFC6FF;border-color:var(--c4)}
+.banner{background:#FFF3CD;color:#7A5B00;border-radius:12px;padding:8px 12px;font-size:.85rem;margin-bottom:12px;text-align:left}
+.rule{background:#F4F6FF;border-radius:14px;padding:10px 14px;text-align:left;font-size:.95rem;margin-bottom:6px}
+.rule li{margin:2px 0}
+.chips{display:flex;gap:8px;justify-content:center;margin:16px 0}
+.chips span{width:44px;height:44px;border-radius:14px;color:#fff;display:grid;place-items:center;font-family:'Prompt';font-weight:700}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;background:rgba(30,35,64,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.dlg{background:#fff;border-radius:24px;max-width:420px;width:100%;padding:26px;text-align:center}
+.dlg h3{margin:6px 0;font-size:1.3rem}
+.dlg .row{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.warnbox{background:#FFF0F0;color:var(--warn);border-radius:12px;padding:8px 12px;margin-top:10px;font-size:.95rem}
+:focus-visible{outline:3px solid var(--c4);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* ===== ตั้งค่า: วาง URL ของ Google Apps Script (Web app) ที่นี่ ===== */
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxY0ZdRYRNJYS5c9MX08ts1Swd-RcS9fJ4LhLp48PWOT5f1K3vJ_XN4ofPAOfcPeygx/exec';
+/* ================================================================ */
+
+const COURSE = 'letter';
+const CHAPTERS = [
+  {n:1, title:'ความรู้เบื้องต้นเกี่ยวกับการร่างจดหมาย', color:'#FF5E6C', soft:'#FFE6E8'},
+  {n:2, title:'หลักการเขียนที่ดีและการจัดระเบียบความคิด', color:'#10B5A5', soft:'#D9F6F2'},
+  {n:3, title:'การใช้ภาษาไทยและภาษาราชการในการเขียนหนังสือ', color:'#7C5CFC', soft:'#E7E0FF'}
+];
+const Q = [[{"q": "ข้อใดให้ความหมายของ \"การร่างจดหมาย\" ได้ถูกต้องที่สุด", "c": ["การพิมพ์จดหมายฉบับจริงเพื่อส่งให้ผู้รับ", "การเรียบเรียงข้อความตามความมุ่งหมายก่อนพิมพ์เป็นฉบับจริง", "การตรวจสอบคำผิดในเอกสารทางราชการ", "การลงนามในหนังสือติดต่อทางธุรกิจ"]}, {"q": "เหตุผลสำคัญที่สุดที่ต้องมีการร่างจดหมายก่อนจัดพิมพ์ฉบับจริงคือข้อใด", "c": ["เพื่อประหยัดกระดาษและหมึกพิมพ์", "เพื่อลดความผิดพลาดและให้ได้ข้อความที่สมบูรณ์ตรงตามวัตถุประสงค์", "เพื่อฝึกทักษะการเขียนของพนักงานใหม่", "เพื่อเก็บไว้เป็นหลักฐานอ้างอิงในอนาคต"]}, {"q": "ประโยชน์ของการร่างจดหมายข้อใดส่งผลดีต่อภาพลักษณ์ขององค์กรมากที่สุด", "c": ["ทำให้ส่งจดหมายได้รวดเร็วขึ้น", "ช่วยลดขั้นตอนการทำงานของหัวหน้างาน", "แสดงถึงความรอบคอบและความเป็นมืออาชีพขององค์กร", "ทำให้จดหมายมีความยาวมากขึ้น"]}, {"q": "ลักษณะของจดหมายที่ดีตามหลัก \"5C\" ข้อใดหมายถึง \"ความสุภาพ\"", "c": ["Clear", "Concise", "Correct", "Courteous"]}, {"q": "ข้อใดไม่ใช่ลักษณะของจดหมายที่ดี", "c": ["ใช้ภาษาที่เข้าใจง่าย ตรงประเด็น", "เขียนเยิ่นเย้อเพื่อแสดงภูมิความรู้ของผู้เขียน", "เนื้อหามีความถูกต้องครบถ้วนสมบูรณ์", "จัดรูปแบบได้สวยงาม สะอาดตา"]}, {"q": "แนวปฏิบัติขั้นตอนแรกในการร่างจดหมายคือข้อใด", "c": ["กำหนดวัตถุประสงค์ของการเขียนจดหมาย", "เลือกขนาดของกระดาษและซองจดหมาย", "เขียนคำลงท้ายและชื่อผู้ลงนาม", "ตรวจสอบตัวสะกดและการเว้นวรรค"]}, {"q": "ในการร่างจดหมายธุรกิจ ควรวางเนื้อหาสำคัญไว้ในส่วนใด", "c": ["ย่อหน้าแรก", "ย่อหน้ากลาง", "ย่อหน้าสุดท้าย", "ส่วนท้ายจดหมายหลังคำลงท้าย"]}, {"q": "ข้อใดคือส่วนประกอบแรกสุดที่อยู่ด้านบนสุดของจดหมายธุรกิจ", "c": ["วันที่", "หัวจดหมาย (Letterhead)", "คำขึ้นต้น", "ชื่อและที่อยู่ผู้รับ"]}, {"q": "ส่วนประกอบใดของจดหมายที่ทำหน้าที่บอกจุดประสงค์ของจดหมายอย่างย่อในบรรทัดเดียว", "c": ["อ้างถึง", "สิ่งที่ส่งมาด้วย", "เรื่อง", "คำขึ้นต้น"]}, {"q": "\"ขอแสดงความนับถือ\" จัดอยู่ในส่วนประกอบใดของจดหมาย", "c": ["คำขึ้นต้น", "ข้อความ", "คำลงท้าย", "ส่วนลงนาม"]}, {"q": "การเขียนวันที่ในจดหมายธุรกิจแบบไทยที่ถูกต้องตามหลักนิยมคือข้อใด", "c": ["17/12/2569", "17 ธ.ค. 69", "17 ธันวาคม 2569", "วันที่ 17 เดือนธันวาคม พ.ศ. 2569"]}, {"q": "หากมีการแนบเอกสารไปพร้อมกับจดหมาย ต้องระบุไว้ในส่วนใด", "c": ["อ้างถึง", "สิ่งที่ส่งมาด้วย", "หมายเหตุ", "สำเนาส่ง"]}, {"q": "การพับจดหมายขนาด A4 เพื่อใส่ซองมาตรฐาน (ซองยาว No. 9 หรือ DL) ควรพับอย่างไร", "c": ["พับครึ่งตามขวาง 1 ครั้ง", "พับครึ่งตามยาว 1 ครั้ง", "พับ 3 ส่วนตามขวาง (พับทบเป็น 3 ตอน)", "พับ 4 ส่วนแบบซิกแซก"]}, {"q": "ข้อใดคือหลักการพับจดหมายใส่ซองที่ถูกต้อง", "c": ["พับให้ข้อความอยู่ด้านนอกเพื่อให้อ่านง่าย", "พับให้ข้อความอยู่ด้านในเพื่อรักษาความลับและป้องกันรอยเปื้อน", "พับมุมกระดาษด้านบนเข้าหากัน", "พับอย่างไรก็ได้ให้พอดีกับซองโดยไม่ต้องคำนึงถึงรอยพับ"]}, {"q": "เมื่อพับจดหมายใส่ซองเรียบร้อยแล้ว ควรวางจดหมายลงในซองลักษณะใด", "c": ["หันด้านบนของจดหมายลงก้นซอง", "หันหัวจดหมายอยู่ด้านบนหรือด้านขวา เพื่อให้ผู้รับเปิดออกอ่านได้ทันที", "คว่ำหน้าจดหมายเข้าหาด้านหลังซองเสมอ", "พับครึ่งซองอีกครั้งเพื่อความแน่นหนา"]}, {"q": "ซองจดหมายหน้าต่าง (Window Envelope) มีข้อดีอย่างไร", "c": ["ราคาถูกกว่าซองทั่วไป", "ไม่ต้องพิมพ์จ่าหน้าซองซ้ำ เพราะมองเห็นชื่อ-ที่อยู่ผู้รับผ่านช่องหน้าต่าง", "ป้องกันน้ำและความชื้นได้ 100%", "ใช้ใส่เอกสารขนาดใหญ่ได้โดยไม่ต้องพับ"]}, {"q": "การจ่าหน้าซองจดหมาย ควรเขียนชื่อและที่อยู่ผู้รับไว้ตำแหน่งใด", "c": ["มุมบนซ้ายของซอง", "มุมบนขวาของซอง", "กึ่งกลางซองเยื้องมาทางขวาเล็กน้อย", "มุมล่างซ้ายของซอง"]}, {"q": "ข้อใดคือตำแหน่งที่ถูกต้องในการติดแสตมป์ หรือตราประทับไปรษณีย์", "c": ["มุมบนซ้าย", "มุมบนขวา", "มุมล่างซ้าย", "มุมล่างขวา"]}, {"q": "การระบุชื่อ-ที่อยู่ผู้ส่งบนซองจดหมาย ควรวางไว้ตำแหน่งใด", "c": ["มุมบนซ้ายของหน้าซอง หรือด้านหลังซอง", "กึ่งกลางหน้าซอง", "มุมบนขวาของหน้าซอง", "มุมล่างขวาของหน้าซอง"]}, {"q": "หากต้องการส่งจดหมายที่มีความสำคัญและต้องการหลักฐานการตอบรับจากผู้รับ ควรส่งประเภท ใด", "c": ["จดหมายธรรมดา", "จดหมายลงทะเบียนตอบรับ", "ไปรษณียบัตร", "พัสดุย่อย"]}], [{"q": "แนวคิดเบื้องต้นของการเขียนในงานสำนักงานคือข้อใด", "c": ["เขียนเพื่อแสดงความรู้สึกส่วนตัวของผู้เขียน", "เขียนเพื่อสื่อสารข้อมูลให้ผู้รับเข้าใจตรงกับเจตนาของผู้ส่ง", "เขียนเพื่อความบันเทิงและจรรโลงใจ", "เขียนเพื่อบันทึกประวัติศาสตร์องค์กร"]}, {"q": "ปัจจัยสำคัญที่สุดที่ผู้เขียนต้องวิเคราะห์ก่อนลงมือเขียนจดหมายคือข้อใด", "c": ["ผู้อ่านหรือผู้รับสาร", "ยี่ห้อของกระดาษที่ใช้", "เวลาในการส่งไปรษณีย์", "จำนวนหน้าของเอกสาร"]}, {"q": "การเขียนให้บรรลุวัตถุประสงค์ หมายถึงข้อใด", "c": ["ผู้อ่านอ่านจบอย่างรวดเร็ว", "ผู้อ่านเกิดความเข้าใจและปฏิบัติตามสิ่งที่ผู้เขียนต้องการได้ถูกต้อง", "จดหมายไม่มีคำผิดเลยแม้แต่คำเดียว", "ผู้เขียนสามารถเขียนได้ครบ 1 หน้ากระดาษพอดี"]}, {"q": "ข้อใดคือประโยชน์ของการ \"จัดระเบียบความคิด\" ก่อนการเขียน", "c": ["ทำให้เนื้อหามีลำดับขั้นตอน ไม่สับสนวกวน", "ช่วยให้เขียนได้ยาวขึ้น", "ทำให้ไม่ต้องตรวจทานซ้ำ", "ช่วยเพิ่มคำศัพท์ยากๆ ในประโยค"]}, {"q": "เครื่องมือที่นิยมใช้ในการจัดระเบียบความคิดก่อนเขียนคือข้อใด", "c": ["การเขียนโครงเรื่อง (Outline) หรือแผนผังความคิด (Mind Map)", "การเปิดพจนานุกรม", "การพิมพ์งานทันทีแล้วค่อยลบออก", "การท่องจำรูปแบบจดหมาย"]}, {"q": "การจัดลำดับเนื้อหาแบบ \"เหตุไปหาผล\" เหมาะกับจดหมายประเภทใด", "c": ["จดหมายเชิญประชุม", "จดหมายชี้แจงข้อเท็จจริงหรือแจ้งปัญหาที่เกิดขึ้น", "จดหมายขอบคุณ", "จดหมายแนะนำสินค้าใหม่"]}, {"q": "หลักการเขียนที่ดีข้อใดหมายถึง \"การเขียนตรงประเด็น ไม่ใช้คำฟุ่มเฟือย\"", "c": ["ความชัดเจน (Clarity)", "ความกะทัดรัด (Conciseness)", "ความสมบูรณ์ (Completeness)", "ความถูกต้อง (Correctness)"]}, {"q": "ข้อใดคือลักษณะของ \"ย่อหน้า\" ที่ดีในงานเขียนสำนักงาน", "c": ["หนึ่งย่อหน้ามีหลายใจความสำคัญปะปนกัน", "หนึ่งย่อหน้ามีใจความสำคัญเพียงเรื่องเดียว และมีประโยคขยายความที่สัมพันธ์กัน", "ย่อหน้าควรยาวอย่างน้อย 15 บรรทัด", "ไม่จำเป็นต้องมีย่อหน้า เขียนติดกันเป็นพืด"]}, {"q": "\"เอกภาพ\" (Unity) ในการเขียนหมายถึงข้อใด", "c": ["การใช้ตัวอักษรขนาดเดียวกันทั้งฉบับ", "เนื้อหาทั้งหมดมุ่งไปในทิศทางเดียวกัน ไม่นอกเรื่อง", "การใช้คำราชาศัพท์ตลอดทั้งฉบับ", "การมีผู้ลงนามเพียงคนเดียว"]}, {"q": "\"สัมพันธภาพ\" (Coherence) ในงานเขียนสร้างขึ้นได้อย่างไร", "c": ["การใช้คำเชื่อม (เช่น ดังนั้น, นอกจากนี้, อย่างไรก็ตาม) เพื่อให้ข้อความต่อเนื่องลื่นไหล", "การเว้นบรรทัดให้ห่างกันมากๆ", "การขีดเส้นใต้ข้อความสำคัญทุกบรรทัด", "การใส่รูปภาพประกอบในจดหมาย"]}, {"q": "\"สารัตถภาพ\" (Emphasis) คือหลักการเขียนในข้อใด", "c": ["การเน้นย้ำใจความสำคัญให้โดดเด่นและน่าจดจำ", "การตัดทอนเนื้อหาสำคัญออกบางส่วน", "การเขียนสรุปไว้ในหน้าถัดไป", "การใช้ภาษาพูดเพื่อความเป็นกันเอง"]}, {"q": "หากต้องการเขียนจดหมายแจ้งข่าวร้ายหรือปฏิเสธคำขอ ควรจัดลำดับความคิดแบบใด (เทคนิค แซนด์วิช)", "c": ["ปฏิเสธทันทีในประโยคแรก -> บอกเหตุผล -> จบจดหมาย", "เกริ่นนำในเชิงบวก/แสดงความขอบคุณ -> ชี้แจงเหตุผลและปฏิเสธอย่างนุ่มนวล -> ปิดท้ายด้วยไมตรีจิต", "บอกเหตุผล -> ปฏิเสธ -> ตำหนิผู้ขอ", "ไม่ต้องบอกเหตุผล ให้ปฏิเสธสั้นๆ"]}, {"q": "การตรวจสอบความสมบูรณ์ของเนื้อหา มักใช้หลักคำถามใดในการเช็ก", "c": ["5W1H (ใคร ทำอะไร ที่ไหน เมื่อไหร่ ทำไม อย่างไร)", "ABC", "4P", "SWOT"]}, {"q": "ข้อใดเป็นการเขียนที่ขาด \"ความชัดเจน\" (Clarity)", "c": ["กรุณาส่งเอกสารภายในวันศุกร์ที่ 20 ธันวาคม 2569 เวลา 16.30 น.", "กรุณาส่งเอกสารให้เร็วที่สุดเท่าที่จะทำได้", "ขอเชิญประชุมในวันที่ 18 ธันวาคม 2569 ณ ห้องประชุม 1", "บริษัทฯ ขอเสนอราคาสินค้าตามรายละเอียดในใบเสนอราคาที่แนบมา"]}, {"q": "น้ำเสียง (Tone) ในการเขียนจดหมายสำนักงานที่ดีควรเป็นอย่างไร", "c": ["แข็งกร้าว เด็ดขาด เพื่อแสดงอำนาจ", "สุภาพ จริงใจ และคำนึงถึงความรู้สึกของผู้อ่าน (You-Attitude)", "ตลกขบขัน เพื่อลดความตึงเครียด", "นอบน้อมถ่อมตนจนเกินงาม"]}, {"q": "แนวคิด \"You-Attitude\" ในการเขียนจดหมายหมายถึงข้อใด", "c": ["การใช้คำสรรพนามว่า \"คุณ\" ทุกประโยค", "การเขียนโดยยึดผลประโยชน์และความเข้าใจของผู้อ่านเป็นศูนย์กลาง", "การโยนความผิดให้ผู้อ่านรับผิดชอบ", "การถามความคิดเห็นของผู้อ่านในทุกย่อหน้า"]}, {"q": "ข้อใดเป็นการปรับประโยคให้เป็นเชิงบวก (Positive Tone) ได้ดีที่สุด", "c": ["เราไม่สามารถจัดส่งสินค้าได้จนกว่าคุณจะชำระเงิน", "ทางบริษัทฯ จะดำเนินการจัดส่งสินค้าให้ท่านทันทีที่ได้รับหลักฐานการชำระเงิน", "หากคุณไม่จ่ายเงิน คุณก็จะไม่ได้รับสินค้า", "เป็นความผิดของคุณที่ส่งเอกสารล่าช้า ทำให้เราทำงานไม่ทัน"]}, {"q": "ขั้นตอนสุดท้ายของกระบวนการเขียนที่ดีคือข้อใด", "c": ["การวางโครงเรื่อง", "การเขียนฉบับร่าง", "การตรวจทานและแก้ไขปรับปรุง (Proofreading & Editing)", "การรวบรวมข้อมูล"]}, {"q": "เมื่อเขียนจดหมายโน้มน้าวใจ (เช่น จดหมายขายหรือเสนอโครงการ) ควรใช้หลักการใด", "c": ["AIDA (ดึงดูดความสนใจ -> สร้างความสนใจ -> กระตุ้นความต้องการ -> เร่งให้ตัดสินใจ)", "FIFO (เข้าก่อนออกก่อน)", "PDCA (วางแผน -> ทำ -> ตรวจสอบ -> ปรับปรุง)", "KISS (สั้นและง่าย)"]}, {"q": "ประโยคปิดท้ายจดหมายที่ดีควรมีลักษณะอย่างไร", "c": ["สรุปความหวัง ความคาดหวังในการตอบกลับ หรือแสดงความขอบคุณอย่างสุภาพ", "เริ่มเปิดประเด็นเรื่องใหม่ที่ไม่เกี่ยวกับเนื้อหาข้างต้น", "ใช้คำสั่งบังคับให้ผู้อ่านรีบตอบกลับ", "เขียนซ้ำข้อความในย่อหน้าแรกทั้งหมด"]}], [{"q": "ระดับของภาษาไทยที่เหมาะสมที่สุดในการเขียนหนังสือราชการและจดหมายธุรกิจคือระดับใด", "c": ["ภาษาระดับพิธีการและระดับทางการ", "ภาษาระดับกึ่งทางการ", "ภาษาระดับสนทนา", "ภาษาระดับกันเอง"]}, {"q": "ข้อใดใช้คำถูกต้องตามความหมายและกาลเทศะในหนังสือราชการ", "c": ["ขอความกรุณาช่วยส่งข้อมูลให้ด้วยครับ", "จึงเรียนมาเพื่อโปรดพิจารณา", "รบกวนช่วยดูเรื่องนี้ให้หน่อยนะครับ", "หวังว่าคงได้รับความร่วมมือจากท่านอย่างดี"]}, {"q": "คำใดต่อไปนี้สะกดถูกต้องตามพจนานุกรมฉบับราชบัณฑิตยสถาน", "c": ["อณุญาต", "อนุญาติ", "อนุญาต", "อะนุญาต"]}, {"q": "ข้อใดสะกดคำได้ถูกต้องทุกคำ", "c": ["สังเกต, คลินิก, บุคลากร", "สังเกตุ, คลีนิค, บุคคลากร", "สังเกต, คลีนิค, บุคลากร", "สังเกตุ, คลินิก, บุคคลากร"]}, {"q": "ข้อใดเป็นลักษณะเด่นของ \"ภาษาราชการ\"", "c": ["ใช้คำสแลงเพื่อให้ทันสมัย", "ใช้คำศัพท์เฉพาะทางราชการ มีความรัดกุม ชัดเจน และเป็นแบบแผน", "ใช้ประโยคคำถามเพื่อกระตุ้นความคิด", "ใช้คำอุทานแสดงอารมณ์ความรู้สึก"]}, {"q": "คำขึ้นต้นหนังสือราชการที่ส่งถึง \"นายกรัฐมนตรี\" คือข้อใด", "c": ["เรียน นายกรัฐมนตรี", "กราบเรียน นายกรัฐมนตรี", "ขอประทานกราบทูล นายกรัฐมนตรี", "นมัสการ นายกรัฐมนตรี"]}, {"q": "หากส่งหนังสือราชการถึง \"อธิบดี\" หรือ \"ผู้ว่าราชการจังหวัด\" ต้องใช้คำขึ้นต้นและคำลงท้ายคู่ใด", "c": ["กราบเรียน / ขอแสดงความนับถืออย่างยิ่ง", "เรียน / ขอแสดงความนับถือ", "เรียน / ด้วยความเคารพอย่างสูง", "เสนอ / ขอแสดงความนับถือ"]}, {"q": "ข้อใดคือข้อบกพร่องด้าน \"การใช้คำฟุ่มเฟือย\" ในหนังสือราชการ", "c": ["จึงเรียนมาเพื่อโปรดทราบ", "ขอความอนุเคราะห์จัดส่งวิทยากร", "ในการนี้ทางบริษัทฯ มีความประสงค์ที่จะทำการจัดส่งเอกสารมาให้ท่าน", "ตามหนังสือที่อ้างถึง กรมฯ ได้แจ้งรายละเอียดแล้ว"]}, {"q": "ข้อใดใช้ \"คำราชาศัพท์\" ในหนังสือที่ส่งถึงพระภิกษุสงฆ์ได้ถูกต้อง", "c": ["เรียน / ขอแสดงความนับถือ", "กราบเรียน / ขอนมัสการด้วยความเคารพ", "นมัสการ / ขอนมัสการด้วยความเคารพ", "กราบทูล / ควรมิควรแล้วแต่จะโปรด"]}, {"q": "ข้อใดเป็นข้อบกพร่องเรื่อง \"ประโยคกำกวม\" (ตีความได้มากกว่า 1 ความหมาย)", "c": ["พนักงานทุกคนต้องเข้าประชุมเวลา 09.00 น.", "ผู้จัดการมอบหมายให้เลขานุการพิมพ์รายงานการประชุม", "คนขับรถของผู้จัดการที่เพิ่งลาออกไปแล้วได้มาขอรับเงินเดือน", "บริษัทฯ จะปิดทำการในวันหยุดนักขัตฤกษ์"]}, {"q": "การใช้คำว่า \"เนื่องจาก... ดังนั้น...\" ในประโยคเดียวกันจัดเป็นข้อบกพร่องลักษณะใด", "c": ["ใช้คำผิดความหมาย", "ใช้คำเชื่อมซ้ำซ้อน", "ใช้ภาษาพูดปนภาษาเขียน", "ใช้คำต่างประเทศโดยไม่จำเป็น"]}, {"q": "ข้อใดใช้สำนวนต่างประเทศ (ภาษาอังกฤษ) ในภาษาไทยอย่างไม่เหมาะสม", "c": ["โครงการนี้อยู่ภายใต้การดูแลของฝ่ายบุคคล", "ขอให้พนักงานทุกคนปฏิบัติตามกฎระเบียบอย่างเคร่งครัด", "คณะกรรมการได้พิจารณาอนุมัติงบประมาณเรียบร้อยแล้ว", "บริษัทฯ ขอแจ้งให้ทราบว่าสินค้าได้จัดส่งแล้ว"]}, {"q": "ในหนังสือราชการ คำว่า \"เพื่อโปรดพิจารณา\" มักใช้ในกรณีใด", "c": ["แจ้งเรื่องให้ทราบเฉยๆ โดยไม่ต้องดำเนินการใดๆ", "ขอให้ผู้รับพิจารณาอนุมัติ อนุญาต หรือสั่งการ", "ส่งเอกสารแนบมาเพื่อเก็บเข้าแฟ้ม", "แจ้งยกเลิกนัดหมายการประชุม"]}, {"q": "ข้อใดใช้คำบุพบท \"แก่\" และ \"แด่\" ได้ถูกต้อง", "c": ["มอบทุนการศึกษาแด่นักเรียนที่มีผลการเรียนดี", "มอบของที่ระลึกแก่ประธานในพิธี", "มอบรางวัลแด่พนักงานดีเด่นประจำปี", "มอบเกียรติบัตรแก่ผู้เข้าร่วมการอบรม"]}, {"q": "ข้อบกพร่องในประโยค \"จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติต่อไปด้วย จักเป็นพระคุณยิ่ง\" คือข้อ ใด", "c": ["ใช้คำลงท้ายผิดประเภทหนังสือ", "ใช้คำซ้ำซ้อนและฟุ่มเฟือยในส่วนสรุปท้ายหนังสือราชการ", "สะกดคำผิด", "ใช้คำสรรพนามผิด"]}, {"q": "ข้อใดใช้คำเชื่อมได้ถูกต้องตามหลักไวยากรณ์", "c": ["เขาทำงานหนักมาก แต่ทว่าเขาก็ไม่ย่อท้อ", "พนักงานมาสาย เพราะว่าฝนตกหนัก", "ถึงแม้ว่างานจะยาก แต่ทว่าเขาก็ทำสำเร็จ", "เนื่องจากฝนตกหนัก ดังนั้นพนักงานจึงมาสาย"]}, {"q": "คำว่า \"ทำสำเนา\" ในหนังสือราชการ ใช้ในความหมายใด", "c": ["การพิมพ์เอกสารซ้ำใหม่ทั้งหมด", "การคัดลอกหรือถ่ายเอกสารจากต้นฉบับให้เหมือนเดิม", "การร่างหนังสือฉบับใหม่", "การทำลายเอกสารที่หมดอายุ"]}, {"q": "ข้อใดเป็นการใช้ภาษาพูดปะปนในหนังสือราชการ", "c": ["ขอให้จัดส่งเอกสารภายในกำหนดเวลา", "ทางหน่วยงานยังไม่ได้รับเอกสารดังกล่าวเลย", "ฝ่ายการเงินได้โอนเงินเข้าบัญชีเรียบร้อยแล้ว", "ขอความร่วมมือแจ้งรายชื่อผู้เข้าร่วมอบรม"]}, {"q": "การเว้นวรรคในภาษาไทยมีความสำคัญอย่างไรต่อการเขียนหนังสือราชการ", "c": ["ช่วยให้อ่านง่าย แบ่งกลุ่มความคิดได้ชัดเจน และป้องกันการอ่านผิดความหมาย", "ทำให้เอกสารดูมีเนื้อหาเยอะขึ้น", "ช่วยประหยัดพื้นที่ในหน้ากระดาษ", "เป็นข้อบังคับทางกฎหมายที่หากทำผิดจะมีโทษปรับ"]}, {"q": "ประโยคใดถูกต้องตามหลักการใช้ภาษาราชการมากที่สุด", "c": ["ด้วยฝ่ายบุคคลจะจัดอบรมพนักงานใหม่ จึงขอเชิญท่านเป็นวิทยากร", "เนื่องด้วยฝ่ายบุคคลจะทำการจัดอบรมพนักงานใหม่ ดังนั้นจึงขอเชิญท่านมาเป็นวิทยากร", "ฝ่ายบุคคลจะจัดอบรมพนักงานใหม่ เลยขอเชิญท่านเป็นวิทยากร", "ทางฝ่ายบุคคลมีความประสงค์จะจัดอบรมพนักงานใหม่ จึงขอเชิญท่านช่วยเป็นวิทยากรให้หน่อย"]}]];
+const LET = ['ก','ข','ค','ง'];
+const KEY = 'letter_midterm_v1';
+const $app = document.getElementById('app');
+
+let S = load() || {student:null, answers:{1:[],2:[],3:[]}, submitted:{}, cur:0, view:'intro'};
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+// สุ่มลำดับข้อและลำดับตัวเลือก ต่อนักเรียนต่อบท (เก็บไว้ ไม่เปลี่ยนเมื่อรีเฟรช)
+function perm(ch){
+  S.perm = S.perm || {};
+  if(!S.perm[ch]){
+    const n = Q[ch-1].length, o = {};
+    for(let k=0;k<n;k++) o[k] = shuffle([0,1,2,3]);
+    S.perm[ch] = {qs: shuffle([...Array(n).keys()]), o};
+    save();
+  }
+  return S.perm[ch];
+}
+const activeChapter = () => { for(let i=1;i<=CHAPTERS.length;i++) if(!S.submitted[i]) return i; return 0; };
+
+function paint(ch){ const c = CHAPTERS[(ch||1)-1]; document.documentElement.style.setProperty('--accent', c.color); document.documentElement.style.setProperty('--accent-soft', c.soft); }
+
+function header(){
+  const act = activeChapter();
+  const steps = CHAPTERS.map(c => {
+    const done = !!S.submitted[c.n], locked = !done && c.n !== act;
+    const cls = done ? 'done' : (c.n === act ? 'active' : 'locked');
+    const icon = done ? '✓' : (locked ? '🔒' : c.n);
+    return `<div class="step ${cls}" style="--sc:${c.color}"><div class="ic" style="background:${c.color}">${icon}</div><div><b>บทที่ ${c.n}</b><span>${done?'ส่งแล้ว':(locked?'ยังไม่ปลดล็อก':'กำลังทำ')}</span></div></div>`;
+  }).join('');
+  return `<div class="top"><div class="logo">📝</div><div><h1>แบบทดสอบกลางภาค</h1><small>การโต้ตอบจดหมายในงานสำนักงาน · 3 บท บทละ 20 ข้อ</small></div>
+  <div class="who">${esc(S.student.name)}<br>เลขที่/รหัส ${esc(S.student.id)}</div></div><div class="stepper">${steps}</div>`;
+}
+
+function render(){
+  if(!S.student){ return intro(); }
+  const act = activeChapter();
+  if(S.view === 'sent' ) return sent();
+  if(!act) return finished();
+  paint(act);
+  return quiz(act);
+}
+
+function intro(){
+  paint(1);
+  $app.innerHTML = `<div class="center panel">
+    <div class="emoji">📝</div><h1>แบบทดสอบกลางภาค</h1><p>วิชาการโต้ตอบจดหมายในงานสำนักงาน · บทที่ 1–3</p>
+    ${APPS_SCRIPT_URL.startsWith('PASTE')?'<div class="banner">โหมดทดสอบ: ยังไม่ได้ตั้งค่า URL ของ Google Apps Script คำตอบจะยังไม่ถูกส่งไป Google Sheet</div>':''}
+    <div class="chips">${CHAPTERS.map(c=>`<span style="background:${c.color}">${c.n}</span>`).join('')}</div>
+    <ul class="rule"><li>ทำทีละบท เมื่อกด “ส่งคำตอบ” บทถัดไปจะปลดล็อกทันที</li><li>ระหว่างทำแต่ละบท ย้อนกลับไปแก้ข้อก่อนหน้าได้</li><li>ส่งคำตอบแล้ว <b>ย้อนกลับมาแก้ไม่ได้</b></li><li>คะแนนจะไม่แสดงในหน้านี้ ครูจะแจ้งผลให้ภายหลัง</li></ul>
+    <form class="f" id="f"><label>ชื่อ-นามสกุล<input name="name" required autocomplete="name"></label>
+    <label>เลขที่ / รหัสนักเรียน<input name="id" required></label>
+    <label>ชั้น / ห้อง<input name="room" required placeholder="เช่น ปวช.1/2"></label>
+    <button class="btn main big" type="submit">เริ่มทำแบบทดสอบ</button></form></div>`;
+  document.getElementById('f').onsubmit = e => {
+    e.preventDefault(); const d = new FormData(e.target);
+    S.student = {name:d.get('name').trim(), id:d.get('id').trim(), room:d.get('room').trim()};
+    S.cur = 0; S.view='quiz'; save(); render();
+  };
+}
+
+function quiz(ch){
+  const list = Q[ch-1], ans = S.answers[ch], P = perm(ch), i = S.cur, oi = P.qs[i], q = list[oi], c = CHAPTERS[ch-1];
+  const done = list.filter((_,k)=>ans[k]!=null).length;
+  $app.innerHTML = header() + `
+  <div class="chap-head"><div class="big">${ch}</div><div><h2>${esc(c.title)}</h2><p>เลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว</p></div></div>
+  <div class="grid">
+    <div class="panel"><span class="qno">ข้อ ${i+1} / ${list.length}</span>
+      <p class="qtext">${esc(q.q)}</p>
+      <div class="opts">${P.o[oi].map((ok,k)=>`<button class="opt ${ans[oi]===ok?'sel':''}" data-k="${ok}"><span class="l">${LET[k]}</span><span>${esc(q.c[ok])}</span></button>`).join('')}</div>
+      <div class="nav"><button class="btn" id="prev" ${i===0?'disabled':''}>◀ ข้อก่อนหน้า</button>
+      ${i<list.length-1?'<button class="btn main" id="next">ข้อถัดไป ▶</button>':'<button class="btn go" id="sub">ส่งคำตอบบทที่ '+ch+'</button>'}</div></div>
+    <div class="panel side"><h3>ความคืบหน้า</h3><p>แตะเลขข้อเพื่อกระโดดไปทำข้อนั้น</p>
+      <div class="bar"><i style="width:${done/list.length*100}%"></i></div><div class="count">ตอบแล้ว ${done} จาก ${list.length} ข้อ</div>
+      <div class="qgrid">${list.map((_,k)=>`<button class="qb ${k===i?'cur':(ans[P.qs[k]]!=null?'ans':'')}" data-g="${k}" aria-label="ข้อ ${k+1}">${k+1}</button>`).join('')}</div>
+      <button class="btn go" id="sub2">ส่งคำตอบบทที่ ${ch}</button></div>
+  </div>`;
+  $app.querySelectorAll('.opt').forEach(b => b.onclick = () => { ans[oi] = +b.dataset.k; save(); quiz(ch); });
+  $app.querySelectorAll('.qb').forEach(b => b.onclick = () => { S.cur = +b.dataset.g; save(); quiz(ch); window.scrollTo({top:0,behavior:'smooth'}); });
+  const p = document.getElementById('prev'), n = document.getElementById('next');
+  if(p) p.onclick = () => { S.cur--; save(); quiz(ch); };
+  if(n) n.onclick = () => { S.cur++; save(); quiz(ch); };
+  ['sub','sub2'].forEach(id => { const b = document.getElementById(id); if(b) b.onclick = () => confirmSubmit(ch); });
+}
+
+function modal(html){ const m = document.createElement('div'); m.className='modal'; m.innerHTML = `<div class="dlg">${html}</div>`; document.body.appendChild(m); return m; }
+
+function confirmSubmit(ch){
+  const missing = Q[ch-1].filter((_,k)=>S.answers[ch][k]==null).length;
+  const m = modal(`<div style="font-size:44px">📨</div><h3>ส่งคำตอบบทที่ ${ch}?</h3>
+    <div>เมื่อส่งแล้วจะ<b>ย้อนกลับมาแก้ไขไม่ได้</b></div>
+    ${missing?`<div class="warnbox">ยังไม่ได้ตอบ ${missing} ข้อ (จะนับเป็น 0 คะแนน)</div>`:''}
+    <div class="row"><button class="btn" id="no">กลับไปตรวจ</button><button class="btn go" id="yes">ยืนยันส่ง</button></div>`);
+  m.querySelector('#no').onclick = () => m.remove();
+  m.querySelector('#yes').onclick = async () => {
+    const y = m.querySelector('#yes'); y.disabled = true; y.textContent = 'กำลังส่ง…';
+    try{ await send(ch); }catch(err){
+      y.disabled = false; y.textContent = 'ส่งอีกครั้ง';
+      if(!m.querySelector('.warnbox.err')){ const w=document.createElement('div'); w.className='warnbox err'; w.textContent='ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วกดส่งอีกครั้ง คำตอบของคุณยังอยู่ครบ'; m.querySelector('.dlg').insertBefore(w, m.querySelector('.row')); }
+      return;
+    }
+    S.submitted[ch] = true; S.cur = 0; S.view = 'sent'; S.justSent = ch; save(); m.remove(); render(); window.scrollTo(0,0);
+  };
+}
+
+async function send(ch){
+  const payload = {studentId:S.student.id, name:S.student.name, room:S.student.room, course:COURSE, chapter:ch,
+    answers:Array.from({length:Q[ch-1].length},(_,k)=>S.answers[ch][k]==null?-1:S.answers[ch][k]), clientTime:new Date().toISOString()};
+  if(APPS_SCRIPT_URL.startsWith('PASTE')){ console.log('TEST MODE payload', payload); return; }
+  // text/plain + no-cors หลีกเลี่ยงปัญหา CORS ของ Apps Script
+  await fetch(APPS_SCRIPT_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)});
+}
+
+function sent(){
+  const ch = S.justSent, next = activeChapter();
+  if(!next){ S.view='quiz'; return finished(); }
+  paint(next);
+  $app.innerHTML = header() + `<div class="center panel"><div class="emoji">🎉</div><h1>ส่งคำตอบบทที่ ${ch} เรียบร้อยแล้ว</h1>
+    <p>บันทึกคำตอบของคุณแล้ว คะแนนจะไม่แสดงในหน้านี้<br>บทที่ ${next} ถูกปลดล็อกให้แล้ว</p>
+    <button class="btn main big" id="go">เริ่มบทที่ ${next} ▶</button></div>`;
+  document.getElementById('go').onclick = () => { S.view='quiz'; S.cur=0; save(); render(); window.scrollTo(0,0); };
+}
+
+function finished(){
+  paint(3);
+  $app.innerHTML = header() + `<div class="center panel"><div class="emoji">🏆</div><h1>ทำแบบทดสอบครบทั้ง 3 บทแล้ว</h1>
+    <p>ขอบคุณ ${esc(S.student.name)}<br>ส่งคำตอบครบแล้ว ครูจะแจ้งผลคะแนนให้ภายหลัง ปิดหน้านี้ได้เลย</p>
+    <div class="chips">${CHAPTERS.map(c=>`<span style="background:${c.color}">✓</span>`).join('')}</div></div>`;
+}
+
+render();
+</script>
+</body>
+</html>
